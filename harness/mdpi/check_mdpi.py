@@ -92,6 +92,14 @@ if REFS.exists():
     if dangling:
         problems.append("in-text numbers with no entry: %s" % dangling)
     cited_max = max(nums) if nums else 0
+    # Entries ABOVE the highest cited number were invisible to this check,
+    # which only looked for holes below it. All thirteen standards and
+    # regulatory instruments sat at 44-56 with no in-text number pointing at
+    # them, and this reported no problem.
+    never = [n for n in range(1, total + 1) if n not in nums]
+    if never:
+        print("uncited entries     %s" % never)
+        problems.append("reference entries never cited in the text: %s" % never)
     gaps = [n for n in range(1, cited_max + 1) if n not in nums]
     if gaps:
         print("uncited below max   %s" % gaps[:12])

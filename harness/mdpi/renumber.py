@@ -80,19 +80,52 @@ order, mapping, unresolved = [], {}, []
 
 def match_atom(atom):
     a = re.sub(r",\s*preprint$", "", atom).strip()
-    ym = re.search(r"(\d{4})", a)
-    if not ym:
-        return None
-    year = ym.group(1)
-    name = re.sub(r"\s*et al\.?$", "", a[: ym.start()].rstrip(" ,")).strip()
+    # The year is the LAST field, not the first four digits in the string. A
+    # key like [EU 2024/2847, 2024] had its year read out of the regulation
+    # number, which left the name as "EU" and threw away the identifier that
+    # distinguishes it from every other EU instrument.
+    tail = re.match(r"^(.*),\s*((?:19|20)\d{2}[a-z]?)$", a, re.S)
+    if tail:
+        name, year = tail.group(1).strip(), tail.group(2)[:4]
+    else:
+        ym = re.search(r"(\d{4})", a)
+        if not ym:
+            return None
+        year = ym.group(1)
+        name = a[: ym.start()].rstrip(" ,")
+    name = re.sub(r"\s*et al\.?$", "", name).strip()
     first = re.split(r"\s*&\s*", name)[0].strip()
     key = ascii_fold(first).lower()[:6]
+    # Distinctive tokens first. Matching on year plus a six-character surname
+    # prefix is ambiguous for corporate authors: every EU regulation shares
+    # "European...", every ISO standard "ISO/IEC", so [EU 2024/2847, 2024]
+    # resolved to the AI Act and [ISO/IEC 42001, 2023] to ISO/IEC 25059. An
+    # instrument is identified by its number, so require those tokens to be
+    # present before falling back to the prefix rule.
+    ident = [t for t in re.split(r"[^A-Za-z0-9/-]+", name)
+             if re.search(r"\d", t) and len(t) > 2]
+    if ident:
+        for e in entries:
+            hay = ascii_fold(e["raw"]).lower()
+            if all(t.lower() in hay for t in ident):
+                return e
     for e in entries:
         if e["year"] == year and ascii_fold(e["surname"]).lower().startswith(key):
             return e
     for e in entries:
         if e["year"] == year and key in ascii_fold(e["raw"]).lower()[:70]:
             return e
+    # Standards and regulatory instruments were appended to the reference list
+    # unconditionally and could never be cited, which left thirteen entries in
+    # the numbered list that no in-text number pointed at. They are matched
+    # here on their identifier rather than on a surname and a year: a standard
+    # is identified by its number, and several carry no year at all.
+    toks = [t for t in re.split(r"[^A-Za-z0-9/.-]+", name) if len(t) > 1]
+    if toks:
+        for st in standards:
+            hay = ascii_fold(st["raw"]).lower()
+            if all(t.lower() in hay for t in toks):
+                return st
     return None
 
 
@@ -115,10 +148,16 @@ for m in CITE.finditer(body):
 # Cited works come first, in order of appearance. Standards follow, then any
 # reference never cited by key — which is itself worth reporting.
 numbered = list(order)
-for s in standards:
-    numbered.append(s)
-uncited = [e for e in entries if e["raw"] not in [o["raw"] for o in order]]
+cited_raw = [o["raw"] for o in order]
+uncited_std = [s for s in standards if s["raw"] not in cited_raw]
+numbered.extend(uncited_std)
+uncited = [e for e in entries if e["raw"] not in cited_raw]
 numbered.extend(uncited)
+if uncited_std or uncited:
+    print("  WARNING: %d reference entries are never cited in the body"
+          % (len(uncited_std) + len(uncited)))
+    for r in uncited_std + uncited:
+        print("     uncited: %s" % r["raw"][:88])
 
 # ── APA-like -> MDPI/ACS-like ─────────────────────────────────
 def to_mdpi(raw):
