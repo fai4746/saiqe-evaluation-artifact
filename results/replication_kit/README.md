@@ -44,7 +44,7 @@ Requirements in scope: FR-09.1, FR-09.2, FR-09.3, FR-09.4, FR-09.5
 
 1. No test may name a defect, reference the register, or touch the activation
    mechanism. A checker enforces this and fails the run.
-2Ascii. Each test cites at least one `FR-` or `SP-` identifier.
+2. Each test cites at least one `FR-` or `SP-` identifier.
 3. Exactly 7 test methods.
 
 ## How to write them
