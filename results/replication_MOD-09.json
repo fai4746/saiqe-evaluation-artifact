@@ -1,0 +1,15 @@
+{
+    "module": "MOD-09",
+    "generated_at": "2026-12-29T20:17:31+00:00",
+    "kind": "blind replication by the second author",
+    "defects_in_module": 4,
+    "tests_authored": 7,
+    "budget": 7,
+    "budget_respected": true,
+    "detection": {
+        "arm_a": 0.25,
+        "arm_b": 1,
+        "replication": 1
+    },
+    "agreement_with_arm_b": 1
+}

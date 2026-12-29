@@ -7,12 +7,12 @@
  * the owning module's tests means a defect caught by another module's tests
  * still counts as detected — which is what "detected" means in practice.
  *
- * Usage: php harness/bin/run_detection.php <A|B>
+ * Usage: php harness/bin/run_detection.php <A|B|R>
  */
 
 $arm = strtoupper($argv[1] ?? '');
-if (!in_array($arm, ['A', 'B'], true)) {
-    fwrite(STDERR, "usage: run_detection.php <A|B>\n");
+if (!in_array($arm, ['A', 'B', 'R'], true)) {
+    fwrite(STDERR, "usage: run_detection.php <A|B|R>\n");
     exit(2);
 }
 
@@ -21,6 +21,22 @@ $register = json_decode(file_get_contents("$root/register/seeded_defects.json"),
 $suite    = ['A' => 'arm-a', 'B' => 'arm-b', 'R' => 'arm-r'][$arm];
 $php      = PHP_BINARY;
 $junit    = sys_get_temp_dir() . "/saiqe_junit_$arm.xml";
+
+// Baseline pass. A test that is already red with no defect active cannot serve
+// as a detector for anything: with the naive rule (any failure => detected) it
+// reports every defect as caught. Record each baseline failure's signature so
+// the loop below can tell "still red for the same reason" from "red because of
+// this defect". Where the baseline is green this is a no-op.
+$baselineJunit = sys_get_temp_dir() . "/saiqe_junit_{$arm}_baseline.xml";
+@unlink($baselineJunit);
+exec(sprintf(
+    'set SAIQE_DEFECTS=&& %s %s --testsuite %s --no-coverage --log-junit %s',
+    escapeshellarg($php),
+    escapeshellarg("$root/vendor/phpunit/phpunit/phpunit"),
+    $suite,
+    escapeshellarg($baselineJunit)
+) . ' 2>&1', $baseOut, $baseRc);
+$baseline = failureSignatures($baselineJunit);
 
 $results   = [];
 $startedAt = microtime(true);
@@ -46,7 +62,16 @@ foreach ($register['defects'] as $defect) {
     exec($cmd . ' 2>&1', $out, $exitCode);
     $elapsed = microtime(true) - $t0;
 
-    [$failing, $total] = readJunit($junit);
+    [$rawFailing, $total] = readJunit($junit);
+
+    // Attribute a failure to this defect only if the test was green at baseline,
+    // or was red for a different reason.
+    $attributable = [];
+    foreach (failureSignatures($junit) as $name => $sig) {
+        if (($baseline[$name] ?? null) === $sig) continue;
+        $attributable[] = $name;
+    }
+    $failing  = count($attributable);
     $detected = $failing > 0;
 
     $results[] = [
@@ -59,7 +84,8 @@ foreach ($register['defects'] as $defect) {
         'detected'        => $detected,
         'failing_tests'   => $failing,
         'total_tests'     => $total,
-        'detecting_tests' => detectingTests($junit),
+        'detecting_tests' => $attributable,
+        'raw_failing_tests' => $rawFailing,
         'seconds'         => round($elapsed, 3),
     ];
 
@@ -72,6 +98,7 @@ foreach ($register['defects'] as $defect) {
 $summary = summarise($results);
 $payload = [
     'arm'          => $arm,
+    'baseline_failures' => array_keys($baseline),
     'generated_at' => date('c'),
     'php'          => PHP_VERSION,
     'wall_seconds' => round(microtime(true) - $startedAt, 2),
@@ -119,6 +146,19 @@ function detectingTests(string $path): array {
         $names[] = (string)$tc['class'] . '::' . (string)$tc['name'];
     }
     return $names;
+}
+
+function failureSignatures(string $path): array {
+    if (!is_file($path)) return [];
+    $xml = @simplexml_load_file($path);
+    if (!$xml) return [];
+    $out = [];
+    foreach ($xml->xpath('//testcase[failure or error]') ?: [] as $tc) {
+        $name = (string)$tc['class'] . '::' . (string)$tc['name'];
+        $text = trim((string)($tc->failure ?? '') . (string)($tc->error ?? ''));
+        $out[$name] = md5(preg_replace('/\s+/', ' ', $text));
+    }
+    return $out;
 }
 
 function summarise(array $results): array {
