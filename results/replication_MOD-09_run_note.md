@@ -88,9 +88,25 @@ author. Exact (Clopper-Pearson) bounds on 4/4: one-sided 95% lower 0.473,
 two-sided 95% interval [0.398, 1.000]. The result is consistent with Arm B's
 rate rather than a demonstration that the two are equal.
 
+## Provenance of the replication suite
+
+Stated by the replicating author, 2026-12-29. The seven tests were generated
+with model assistance from the supplied functional requirements, the twelve
+security properties and the API signatures. He then reviewed them for
+requirement coverage, assertion correctness and conformance to the replication
+protocol. No stage had access to the system under test's source, the seeded
+defect register, either existing test suite, or any detection result. For
+provenance reporting the suite is classified as AI-generated and
+human-reviewed.
+
+This is a faithful execution of what Pillar 1 prescribes: the security-property
+catalogue in the authoring context, human review before admission. It also
+means agreement with Arm B may in part reflect a shared authoring prescription
+rather than the checklist alone.
+
 ## Open
 
-How the seven tests were authored — by hand, or generated from the
-specifications with model assistance — is not established in this record. It
-does not affect blinding to defect locations, which is what this study
-measures, but §7.3 reports code provenance and the manuscript must state it.
+How the Arm A and Arm B suites were authored, by hand or with model assistance,
+is not stated anywhere in the artifact or the manuscript. It needs to be, now
+that the replication's authoring method is on the record, since otherwise a
+reader cannot tell whether the replication varies one factor or two.
