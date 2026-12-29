@@ -84,9 +84,9 @@ of 4 on the same module.
   SD-26 account_lockout_not_enforced      testLockStartsWithFifthConsecutiveFailure
 
 The sample is 4 defects in one module of eleven, authored by one replicating
-author. The exact 95% lower confidence bound on 4/4 is 0.473, so the result is
-consistent with Arm B's rate rather than a demonstration that the two are
-equal.
+author. Exact (Clopper-Pearson) bounds on 4/4: one-sided 95% lower 0.473,
+two-sided 95% interval [0.398, 1.000]. The result is consistent with Arm B's
+rate rather than a demonstration that the two are equal.
 
 ## Open
 
