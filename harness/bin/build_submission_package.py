@@ -70,7 +70,9 @@ FILES = [
     (RESEARCH / "initial docszip/05_saiqe_framework_diagram.svg",
      "02_figures/figure1_saiqe_framework.svg",
      "Figure 1 (was Figure 3; renumbered when the PRISMA figure was withdrawn). CORRECTED: Pillar 1 leads with security-property authoring; the mutation gate is marked not-validated-here."),
-    (RESEARCH / "files/11_figure5_paired_outcomes.svg",
+    # Source the generated file, not a hand-copy: the copy under RESEARCH was
+    # from September and kept shipping a version whose header text overlapped.
+    (SAIQE / "results/figure2_paired_outcomes.svg",
      "02_figures/figure2_paired_outcomes.svg",
      "Figure 2 (was Figure 5). NEW. Generated from statistics.json, so it cannot disagree with Table 5."),
     # MDPI asks for each figure as a separate file and does not list SVG among

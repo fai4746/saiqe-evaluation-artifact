@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 512" width="980" height="512" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="980" height="512" fill="#ffffff"/>
+<text x="40" y="38" font-size="17" font-weight="600" fill="#171717">Figure 2 — Per-module outcomes, baseline against SAIQE (n = 11 modules)</text>
+<text x="40" y="62" font-size="12" fill="#595959">Each line is one module. The measure that separates the arms is detection, not mutation score.</text>
+<text x="74" y="98" font-size="13" font-weight="600" fill="#262626">Seeded-defect detection rate</text>
+<text x="74" y="118" font-size="11" fill="#1a7f4b">Cliff's δ = +0.87 (large), p = 0.0039 — significant</text>
+<line x1="74" y1="132" x2="74" y2="392" stroke="#c9c9c9" stroke-width="1"/>
+<line x1="74" y1="392" x2="454" y2="392" stroke="#c9c9c9" stroke-width="1"/>
+<line x1="74" y1="392.0" x2="454" y2="392.0" stroke="#eeeeee" stroke-width="1"/>
+<text x="64" y="396.0" font-size="10" fill="#8c8c8c" text-anchor="end">0%</text>
+<line x1="74" y1="327.0" x2="454" y2="327.0" stroke="#eeeeee" stroke-width="1"/>
+<text x="64" y="331.0" font-size="10" fill="#8c8c8c" text-anchor="end">25%</text>
+<line x1="74" y1="262.0" x2="454" y2="262.0" stroke="#eeeeee" stroke-width="1"/>
+<text x="64" y="266.0" font-size="10" fill="#8c8c8c" text-anchor="end">50%</text>
+<line x1="74" y1="197.0" x2="454" y2="197.0" stroke="#eeeeee" stroke-width="1"/>
+<text x="64" y="201.0" font-size="10" fill="#8c8c8c" text-anchor="end">75%</text>
+<line x1="74" y1="132.0" x2="454" y2="132.0" stroke="#eeeeee" stroke-width="1"/>
+<text x="64" y="136.0" font-size="10" fill="#8c8c8c" text-anchor="end">100%</text>
+<text x="170" y="414" font-size="12" fill="#404040" text-anchor="middle">Arm A</text>
+<text x="358" y="414" font-size="12" fill="#404040" text-anchor="middle">Arm B</text>
+<line x1="170" y1="262.0" x2="358" y2="132.0" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="170" cy="262.0" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="358" cy="132.0" r="3.4" fill="#2f6f9f"/>
+<line x1="170" y1="327.0" x2="358" y2="132.0" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="170" cy="327.0" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="358" cy="132.0" r="3.4" fill="#2f6f9f"/>
+<line x1="170" y1="305.3" x2="358" y2="132.0" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="170" cy="305.3" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="358" cy="132.0" r="3.4" fill="#2f6f9f"/>
+<line x1="170" y1="132.0" x2="358" y2="132.0" stroke="#b5651d" stroke-width="1.6" opacity="0.72" stroke-dasharray="3 3"/>
+<circle cx="170" cy="132.0" r="3.4" fill="#ffffff" stroke="#b5651d" stroke-width="1.6"/>
+<circle cx="358" cy="132.0" r="3.4" fill="#b5651d"/>
+<line x1="170" y1="262.0" x2="358" y2="132.0" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="170" cy="262.0" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="358" cy="132.0" r="3.4" fill="#2f6f9f"/>
+<line x1="170" y1="305.3" x2="358" y2="132.0" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="170" cy="305.3" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="358" cy="132.0" r="3.4" fill="#2f6f9f"/>
+<line x1="170" y1="392.0" x2="358" y2="132.0" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="170" cy="392.0" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="358" cy="132.0" r="3.4" fill="#2f6f9f"/>
+<line x1="170" y1="262.0" x2="358" y2="132.0" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="170" cy="262.0" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="358" cy="132.0" r="3.4" fill="#2f6f9f"/>
+<line x1="170" y1="327.0" x2="358" y2="132.0" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="170" cy="327.0" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="358" cy="132.0" r="3.4" fill="#2f6f9f"/>
+<line x1="170" y1="262.0" x2="358" y2="262.0" stroke="#b5651d" stroke-width="1.6" opacity="0.72" stroke-dasharray="3 3"/>
+<circle cx="170" cy="262.0" r="3.4" fill="#ffffff" stroke="#b5651d" stroke-width="1.6"/>
+<circle cx="358" cy="262.0" r="3.4" fill="#b5651d"/>
+<line x1="170" y1="392.0" x2="358" y2="132.0" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="170" cy="392.0" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="358" cy="132.0" r="3.4" fill="#2f6f9f"/>
+<line x1="140" y1="305.3" x2="200" y2="305.3" stroke="#171717" stroke-width="2.4"/>
+<text x="206" y="309.3" font-size="10" fill="#171717">med 33.3%</text>
+<line x1="328" y1="132.0" x2="388" y2="132.0" stroke="#171717" stroke-width="2.4"/>
+<text x="394" y="136.0" font-size="10" fill="#171717">med 100.0%</text>
+<text x="74" y="434" font-size="10.5" fill="#8c8c8c">improved 9 · regressed 0 · tied 2</text>
+<text x="550" y="98" font-size="13" font-weight="600" fill="#262626">Mutation score, covered code</text>
+<text x="550" y="118" font-size="11" fill="#a33">Cliff's δ = -0.02 (negligible), p = 1.0000 — not significant</text>
+<line x1="550" y1="132" x2="550" y2="392" stroke="#c9c9c9" stroke-width="1"/>
+<line x1="550" y1="392" x2="930" y2="392" stroke="#c9c9c9" stroke-width="1"/>
+<line x1="550" y1="392.0" x2="930" y2="392.0" stroke="#eeeeee" stroke-width="1"/>
+<text x="540" y="396.0" font-size="10" fill="#8c8c8c" text-anchor="end">0%</text>
+<line x1="550" y1="327.0" x2="930" y2="327.0" stroke="#eeeeee" stroke-width="1"/>
+<text x="540" y="331.0" font-size="10" fill="#8c8c8c" text-anchor="end">25%</text>
+<line x1="550" y1="262.0" x2="930" y2="262.0" stroke="#eeeeee" stroke-width="1"/>
+<text x="540" y="266.0" font-size="10" fill="#8c8c8c" text-anchor="end">50%</text>
+<line x1="550" y1="197.0" x2="930" y2="197.0" stroke="#eeeeee" stroke-width="1"/>
+<text x="540" y="201.0" font-size="10" fill="#8c8c8c" text-anchor="end">75%</text>
+<line x1="550" y1="132.0" x2="930" y2="132.0" stroke="#eeeeee" stroke-width="1"/>
+<text x="540" y="136.0" font-size="10" fill="#8c8c8c" text-anchor="end">100%</text>
+<text x="646" y="414" font-size="12" fill="#404040" text-anchor="middle">Arm A</text>
+<text x="834" y="414" font-size="12" fill="#404040" text-anchor="middle">Arm B</text>
+<line x1="646" y1="230.0" x2="834" y2="199.8" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="646" cy="230.0" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="834" cy="199.8" r="3.4" fill="#2f6f9f"/>
+<line x1="646" y1="275.8" x2="834" y2="262.0" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="646" cy="275.8" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="834" cy="262.0" r="3.4" fill="#2f6f9f"/>
+<line x1="646" y1="210.0" x2="834" y2="235.1" stroke="#b5651d" stroke-width="1.6" opacity="0.72"/>
+<circle cx="646" cy="210.0" r="3.4" fill="#ffffff" stroke="#b5651d" stroke-width="1.6"/>
+<circle cx="834" cy="235.1" r="3.4" fill="#b5651d"/>
+<line x1="646" y1="189.8" x2="834" y2="204.2" stroke="#b5651d" stroke-width="1.6" opacity="0.72"/>
+<circle cx="646" cy="189.8" r="3.4" fill="#ffffff" stroke="#b5651d" stroke-width="1.6"/>
+<circle cx="834" cy="204.2" r="3.4" fill="#b5651d"/>
+<line x1="646" y1="166.7" x2="834" y2="218.7" stroke="#b5651d" stroke-width="1.6" opacity="0.72"/>
+<circle cx="646" cy="166.7" r="3.4" fill="#ffffff" stroke="#b5651d" stroke-width="1.6"/>
+<circle cx="834" cy="218.7" r="3.4" fill="#b5651d"/>
+<line x1="646" y1="210.0" x2="834" y2="242.5" stroke="#b5651d" stroke-width="1.6" opacity="0.72"/>
+<circle cx="646" cy="210.0" r="3.4" fill="#ffffff" stroke="#b5651d" stroke-width="1.6"/>
+<circle cx="834" cy="242.5" r="3.4" fill="#b5651d"/>
+<line x1="646" y1="214.7" x2="834" y2="191.1" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="646" cy="214.7" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="834" cy="191.1" r="3.4" fill="#2f6f9f"/>
+<line x1="646" y1="286.1" x2="834" y2="289.8" stroke="#b5651d" stroke-width="1.6" opacity="0.72"/>
+<circle cx="646" cy="286.1" r="3.4" fill="#ffffff" stroke="#b5651d" stroke-width="1.6"/>
+<circle cx="834" cy="289.8" r="3.4" fill="#b5651d"/>
+<line x1="646" y1="273.8" x2="834" y2="250.2" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="646" cy="273.8" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="834" cy="250.2" r="3.4" fill="#2f6f9f"/>
+<line x1="646" y1="348.0" x2="834" y2="343.8" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="646" cy="348.0" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="834" cy="343.8" r="3.4" fill="#2f6f9f"/>
+<line x1="646" y1="346.9" x2="834" y2="316.8" stroke="#2f6f9f" stroke-width="1.6" opacity="0.72"/>
+<circle cx="646" cy="346.9" r="3.4" fill="#ffffff" stroke="#2f6f9f" stroke-width="1.6"/>
+<circle cx="834" cy="316.8" r="3.4" fill="#2f6f9f"/>
+<line x1="616" y1="230.0" x2="676" y2="230.0" stroke="#171717" stroke-width="2.4"/>
+<text x="682" y="234.0" font-size="10" fill="#171717">med 62.3%</text>
+<line x1="804" y1="242.5" x2="864" y2="242.5" stroke="#171717" stroke-width="2.4"/>
+<text x="870" y="246.5" font-size="10" fill="#171717">med 57.5%</text>
+<text x="550" y="434" font-size="10.5" fill="#8c8c8c">improved 6 · regressed 5 · tied 0</text>
+<text x="40" y="482" font-size="10.5" fill="#8c8c8c">Blue: module improved under SAIQE. Orange: module regressed. Dashed: unchanged. Heavy bar: median. Wilcoxon signed-rank, two-sided, α = 0.05.</text>
+<text x="40" y="498" font-size="10.5" fill="#8c8c8c">Generated from results/statistics.json by harness/bin/make_figure5.py — the figure cannot disagree with Table 5.</text>
+</svg>

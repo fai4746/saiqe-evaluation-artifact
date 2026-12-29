@@ -19,15 +19,15 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 STATS = json.loads((ROOT / "results" / "statistics.json").read_text())
 
-OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "figure5_paired_outcomes.svg"
+OUT = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "results" / "figure2_paired_outcomes.svg"
 
 PANELS = [
     ("M01", "Seeded-defect detection rate", "detection"),
     ("M04c", "Mutation score, covered code", "covered_msi"),
 ]
 
-W, H = 980, 486
-PAD_L, PAD_T = 74, 104
+W, H = 980, 512
+PAD_L, PAD_T = 74, 132
 PANEL_W, PANEL_H = 380, 260
 GAP = 96
 
@@ -52,10 +52,10 @@ for idx, (mid, title, key) in enumerate(PANELS):
     y0 = PAD_T
     r = res[mid]
 
-    add(f'<text x="{x0}" y="{y0 - 22}" font-size="13" font-weight="600" fill="#262626">{esc(title)}</text>')
+    add(f'<text x="{x0}" y="{y0 - 34}" font-size="13" font-weight="600" fill="#262626">{esc(title)}</text>')
     sig = "significant" if r.get("significant") else "not significant"
     colour = "#1a7f4b" if r.get("significant") else "#a33"
-    add(f'<text x="{x0}" y="{y0 - 6}" font-size="11" fill="{colour}">'
+    add(f'<text x="{x0}" y="{y0 - 14}" font-size="11" fill="{colour}">'
         f"Cliff's δ = {r['cliffs_delta']:+.2f} ({r['cliffs_magnitude']}), p = {r['p_value']:.4f} — {sig}</text>")
 
     # axes
@@ -104,6 +104,7 @@ add(f'<text x="40" y="{H - 14}" font-size="10.5" fill="#8c8c8c">'
 add('</svg>')
 
 OUT.write_text("\n".join(p), encoding="utf-8")
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 print(f"written {OUT}")
 for mid, title, key in PANELS:
     r = res[mid]
