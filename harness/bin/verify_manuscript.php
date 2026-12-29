@@ -8,7 +8,12 @@
  */
 
 $root = dirname(__DIR__, 2);
-$ms   = $argv[1] ?? 'C:/Users/Admin/OneDrive/REsearchSAIQE/manuscripts/06_manuscript_draft.md';
+if (!isset($argv[1])) {
+    fwrite(STDERR, "usage: verify_manuscript.php <path-to-manuscript.md>\n"
+        . "The manuscript is not part of this repository; pass its path.\n");
+    exit(2);
+}
+$ms = $argv[1];
 $text = file_get_contents($ms);
 
 $load = fn(string $p) => json_decode(file_get_contents("$root/results/$p"), true);
@@ -24,6 +29,7 @@ $stat  = $load('statistics.json');
 $rep   = $load('replay.json');
 $advC  = $load('adversarial/adversarial_clean.json');
 $advB  = $load('adversarial/adversarial_clean_before_fence_fix.json');
+$repl  = $load('replication_MOD-09.json');
 
 $eff = [];
 foreach ($stat['results'] as $r) $eff[$r['metric']] = $r;
@@ -56,6 +62,10 @@ $checks = [
     'M04 p-value'              => number_format($eff['M04']['p_value'], 3),
     'M04c p-value'             => number_format($eff['M04c']['p_value'], 3),
     'M05 p-value'              => number_format($eff['M05']['p_value'], 3),
+    // Table 7, blind replication of MOD-09 (§7.6)
+    'T7 replication detection' => $pc($repl['detection']['replication']) . '%',
+    'T7 Arm B on MOD-09'       => $pc($repl['detection']['arm_b']) . '%',
+    'T7 Arm A on MOD-09'       => $pc($repl['detection']['arm_a']) . '%',
 ];
 
 $deltas = [
