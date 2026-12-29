@@ -104,9 +104,15 @@ catalogue in the authoring context, human review before admission. It also
 means agreement with Arm B may in part reflect a shared authoring prescription
 rather than the checklist alone.
 
-## Open
+## Authoring method across all three suites
 
-How the Arm A and Arm B suites were authored, by hand or with model assistance,
-is not stated anywhere in the artifact or the manuscript. It needs to be, now
-that the replication's authoring method is on the record, since otherwise a
-reader cannot tell whether the replication varies one factor or two.
+Confirmed by the first author, 2026-12-29: Arm A and Arm B were authored the
+same way as the replication, generated with model assistance against their
+stated authoring source and reviewed by hand before admission.
+
+Authoring method is therefore held constant across all three suites, and the
+replication varies knowledge of the register and nothing else. That makes the
+comparison clean and fixes its scope at the same time: every detection figure
+in this study describes a model-generated, human-reviewed suite. Nothing here
+establishes what an unaided author would catch with or without the
+security-property catalogue.
